@@ -1,0 +1,79 @@
+Joins Assignment
+---1. Write a query to display the custid ,name, age, orderid,orderdate for 
+--product books or cd, sort data by name in descending order
+
+select 
+customers.custid, customers.custname,customers.age,
+orders.orderid,orders.orderdate
+from customers 
+inner join orders 
+on customers.custid = orders.custid
+where orders.products in ('laptop','tv')
+order by customers.custname desc
+
+
+
+
+---2. Write a SQL statement to find the list of customers who live in the 
+--same city as ajay, and display custid , custname , price (price > 500)
+
+
+
+SELECT
+    c.custid,c.custname,o.price FROM customers AS c
+INNER JOIN orders AS o   
+ON c.custid = o.custid
+WHERE c.caddress in (    SELECT caddress     FROM customers     WHERE custname = 'sai')
+AND o.price > 500;
+
+
+
+
+---3. Write a query to find the name of customers along with order details 
+--who purchased   more than two products
+
+select cust.custname,o.orderid,o.orderdate from customers as cust inner join orders o on o.custid = cust.custid
+where o.quantity>2
+
+----4. A discount of 20% has been announced to all customers who resides 
+--in Bangalore . display custid , custname , orderid  and discount price
+select cust.custid,cust.custname,o.orderid, (o.price * 20/100) as 'Discount Price' from customers as cust inner join orders o on cust.custid = o.custid
+where cust.caddress=' Bangalore'
+
+-- 5. write a query to join three tables (create products table for the same)
+CREATE TABLE [Products](
+	[ProductID] [Int] NULL,
+	[ProductName] [varchar](20) NULL,
+	[ProductCost] [Int] NULL
+)
+
+select cust.custid,cust.custname,combinedTable.orderid,combinedTable.orderdate,combinedTable.productname from customers cust inner join 
+(select o.custid,o.orderid,o.orderdate,p.productname from orders o inner join Products P on o.productId = p.ProductID) combinedTable 
+on cust.custid = combinedTable.custid
+
+---6. update price by 5% from orders table for customers who resides in 
+--pune and chennai
+select price from orders
+WHERE custid IN (
+    SELECT custid 
+    FROM customers 
+    WHERE caddress IN ('Pune', 'Chennai'))
+
+  ---7.7. create a report in following format
+  select 
+  CONCAT('cid:',cust.custid,'-ordid:',o.orderid) 'Custidord',
+  UPPER( cust.custname) 'Custname',
+  SUBSTRING(o.products,1,3) 'Product',
+  o.orderdate
+  from customers cust inner join orders o on cust.custid = o.custid
+  where o.orderdate>= '01-12-2000'
+
+
+
+
+CREATE TABLE [dbo].[student](
+	[studentname] [varchar](20) NULL,
+	[studentRollnumber] [int] NULL,
+	[studentDOB] [varchar](20) NULL,
+	[studentclass] [int] NULL
+)
